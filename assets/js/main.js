@@ -55,14 +55,14 @@ function klik() {
   audio ||= new AudioContext();
   audio.resume();
   const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
-  o.type = 'square';
-  o.frequency.setValueAtTime(520, t);
-  o.frequency.exponentialRampToValueAtTime(180, t + 0.06);
-  g.gain.setValueAtTime(0.08, t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+  o.type = 'sine';
+  o.frequency.setValueAtTime(1320, t);
+  o.frequency.setValueAtTime(1760, t + 0.04);
+  g.gain.setValueAtTime(0.12, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
   o.connect(g).connect(audio.destination);
   o.start(t);
-  o.stop(t + 0.08);
+  o.stop(t + 0.17);
 }
 addEventListener('click', (e) => { if (e.target.closest('button, a')) klik(); });
 $('suara').addEventListener('click', () => {
