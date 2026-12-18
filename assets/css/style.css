@@ -196,3 +196,4 @@ h2{text-shadow:2px 2px #555,4px 4px #000,7px 9px 10px rgb(0 0 0/.45)}
 @keyframes angkat{from{transform:perspective(600px) rotateX(38deg) scale(.88)}to{transform:perspective(600px) rotateX(0) scale(1)}}
 @keyframes putar{from{transform:perspective(700px) rotateY(0)}to{transform:perspective(700px) rotateY(-24deg)}}
 @media (hover:none){.dua article{transform-style:flat}}
+@media (max-width:360px){.bar{gap:3px;padding:8px 4px}.bar .btn.kecil{padding:4px 6px;font-size:14px}}
