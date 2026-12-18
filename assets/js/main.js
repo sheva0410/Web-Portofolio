@@ -95,7 +95,9 @@ const pelacak = new IntersectionObserver((list) => {
 urutan.forEach((id) => pelacak.observe($(id)));
 
 gambar();
-if (matchMedia('(min-width: 1200px)').matches) bukaBalon(true);
+bukaBalon(true);
+// Layar kecil: balon menutup sendiri begitu mulai menggulir supaya tidak menghalangi isi
+if (!matchMedia('(min-width: 1200px)').matches) for (const jenis of ['touchmove', 'wheel']) addEventListener(jenis, () => bukaBalon(false), { once: true, passive: true });
 
 // Salin email
 $('salin').onclick = async () => {
