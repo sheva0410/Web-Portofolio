@@ -39,38 +39,11 @@ function gambar() {
   $('malam').textContent = gelap ? (en ? 'Day' : 'Siang') : (en ? 'Night' : 'Malam');
   $('malam').setAttribute('aria-label', gelap ? (en ? 'Switch to day' : 'Ganti ke siang') : (en ? 'Switch to night' : 'Ganti ke malam'));
   $('malam').removeAttribute('aria-pressed');
-  $('suara').textContent = bunyi ? (en ? 'Sound' : 'Suara') : (en ? 'Muted' : 'Bisu');
-  $('suara').setAttribute('aria-label', bunyi ? (en ? 'Turn click sound off' : 'Matikan suara klik') : (en ? 'Turn click sound on' : 'Nyalakan suara klik'));
   for (const a of menu.querySelectorAll('a')) {
     if (a.hash === `#${di}`) a.setAttribute('aria-current', 'true');
     else a.removeAttribute('aria-current');
   }
 }
-
-// Suara klik buatan sendiri: nyala sejak awal, pilihan diingat
-let bunyi = true, audio;
-try { bunyi = localStorage.getItem('suara') !== 'mati'; } catch {}
-function klik() {
-  if (!bunyi) return;
-  audio ||= new AudioContext();
-  audio.resume();
-  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
-  o.type = 'sine';
-  o.frequency.setValueAtTime(1320, t);
-  o.frequency.setValueAtTime(1760, t + 0.04);
-  g.gain.setValueAtTime(0.12, t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
-  o.connect(g).connect(audio.destination);
-  o.start(t);
-  o.stop(t + 0.17);
-}
-addEventListener('click', (e) => { if (e.target.closest('button, a')) klik(); });
-$('suara').addEventListener('click', () => {
-  bunyi = !bunyi;
-  try { localStorage.setItem('suara', bunyi ? 'nyala' : 'mati'); } catch {}
-  klik();
-  gambar();
-});
 
 // Siang atau malam, diingat di perangkat
 try { html.classList.toggle('malam', localStorage.getItem('tema') === 'malam'); } catch {}
