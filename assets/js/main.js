@@ -15,7 +15,7 @@ const UCAPAN = {
   tentang: ['Arya kuliah Teknologi Rekayasa Internet di Polinela.', 'Arya studies Internet Engineering Technology at Polinela.'],
   keahlian: ['Ini isi inventarisnya: jaringan, cloud, sampai frontend.', 'This is the inventory: networking, cloud, and frontend.'],
   proyek: ['Dari jaringan sampai sosialisasi keamanan siber. Tekan Detail proyek untuk lihat teknologinya.', 'From networking to cyber security outreach. Press Project details to see the tech used.'],
-  sertifikat: ['Sepuluh sertifikat. Tiap tombol membuka halaman penerbitnya.', 'Ten certificates. Each button opens the issuer page.'],
+  sertifikat: ['Sebelas sertifikat. Tiap tombol membuka halaman penerbitnya.', 'Eleven certificates. Each button opens the issuer page.'],
   kontak: ['Mau ngobrol? Kirim email atau buka LinkedIn.', 'Want to talk? Send an email or open LinkedIn.'],
 };
 const urutan = Object.keys(UCAPAN);
