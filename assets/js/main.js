@@ -1,28 +1,31 @@
 const html = document.documentElement;
 html.classList.add('js');
+const $ = (id) => document.getElementById(id);
 
 // Menu HP
-const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+const burger = document.querySelector('.burger'), menu = $('menu');
 const bukaMenu = (buka) => { menu.classList.toggle('buka', buka); burger.setAttribute('aria-expanded', buka); };
 burger.onclick = () => bukaMenu(!menu.classList.contains('buka'));
 menu.onclick = (e) => { if (e.target.closest('a')) bukaMenu(false); };
 addEventListener('keydown', (e) => { if (e.key === 'Escape') bukaMenu(false); });
 
-// Bahasa dan pemandu
-const $ = (id) => document.getElementById(id);
 const UCAPAN = {
   beranda: ['Halo! Aku Park Su Jin. Aku temani kamu keliling portofolio Arya.', "Hi! I'm Park Su Jin. I'll show you around Arya's portfolio."],
   tentang: ['Arya kuliah Teknologi Rekayasa Internet di Polinela.', 'Arya studies Internet Engineering Technology at Polinela.'],
-  keahlian: ['Ini isi inventarisnya: jaringan, cloud, sampai frontend.', 'This is the inventory: networking, cloud, and frontend.'],
+  keahlian: ['Ini keahliannya: dari web, backend, jaringan, sampai IoT.', 'These are the skills: web, backend, networking, and IoT.'],
   proyek: ['Dari jaringan sampai sosialisasi keamanan siber. Tekan Detail proyek untuk lihat teknologinya.', 'From networking to cyber security outreach. Press Project details to see the tech used.'],
   sertifikat: ['Sebelas sertifikat. Tiap tombol membuka halaman penerbitnya.', 'Eleven certificates. Each button opens the issuer page.'],
   kontak: ['Mau ngobrol? Kirim email atau buka LinkedIn.', 'Want to talk? Send an email or open LinkedIn.'],
 };
 const urutan = Object.keys(UCAPAN);
-let en = false, di = 'beranda';
-try { en = localStorage.getItem('bahasa') === 'en'; } catch {}
+let di = 'beranda';
 
-const bahasa = $('bahasa'), balon = $('balon'), sosok = $('sosok');
+// Bahasa dan tema, diingat di perangkat
+let en = false;
+try { en = localStorage.getItem('bahasa') === 'en'; } catch {}
+try { html.classList.toggle('malam', localStorage.getItem('tema') === 'malam'); } catch {}
+
+const bahasa = $('bahasa');
 const teks = [...document.querySelectorAll('[data-en]')];
 for (const el of teks) el.dataset.id = el.textContent;
 
@@ -32,21 +35,35 @@ function gambar() {
   bahasa.textContent = en ? 'ID' : 'EN';
   bahasa.lang = en ? 'id' : 'en';
   bahasa.setAttribute('aria-label', en ? 'Ganti ke Bahasa Indonesia' : 'Switch to English');
+  const gelap = html.classList.contains('malam');
+  $('malam').textContent = gelap ? (en ? 'Light' : 'Terang') : (en ? 'Dark' : 'Gelap');
   $('ucapan').textContent = UCAPAN[di][en ? 1 : 0];
   $('lanjut').textContent = di === 'kontak' ? (en ? 'Back to top' : 'Ke atas') : (en ? 'Next' : 'Lanjut');
   $('tutup').textContent = en ? 'Close' : 'Tutup';
-  const gelap = html.classList.contains('malam');
-  $('malam').textContent = gelap ? (en ? 'Day' : 'Siang') : (en ? 'Night' : 'Malam');
-  $('malam').setAttribute('aria-label', gelap ? (en ? 'Switch to day' : 'Ganti ke siang') : (en ? 'Switch to night' : 'Ganti ke malam'));
-  $('malam').removeAttribute('aria-pressed');
-  for (const a of menu.querySelectorAll('a')) {
-    if (a.hash === `#${di}`) a.setAttribute('aria-current', 'true');
-    else a.removeAttribute('aria-current');
-  }
+  tulisSemua();
 }
 
-// Siang atau malam, diingat di perangkat
-try { html.classList.toggle('malam', localStorage.getItem('tema') === 'malam'); } catch {}
+// Sertifikat: lima dulu, sisanya lewat tombol
+const daftar = document.querySelector('.daftar'), semua = $('semua');
+function tulisSemua() {
+  const buka = daftar.classList.contains('semua');
+  semua.textContent = buka ? (en ? 'Show fewer' : 'Ringkas') : (en ? `Show all ${daftar.children.length}` : `Lihat semua (${daftar.children.length})`);
+  semua.setAttribute('aria-expanded', buka);
+}
+semua.onclick = () => { daftar.classList.toggle('semua'); tulisSemua(); };
+
+// Pemandu Su Jin
+const balon = $('balon'), sosok = $('sosok');
+const bukaBalon = (buka) => { balon.hidden = !buka; sosok.setAttribute('aria-expanded', buka); };
+sosok.onclick = () => bukaBalon(balon.hidden);
+$('tutup').onclick = () => { bukaBalon(false); sosok.focus(); };
+addEventListener('keydown', (e) => { if (e.key === 'Escape') bukaBalon(false); });
+$('lanjut').onclick = () => {
+  di = urutan[(urutan.indexOf(di) + 1) % urutan.length];
+  $(di).scrollIntoView();
+  gambar();
+};
+
 $('malam').onclick = () => {
   const gelap = html.classList.toggle('malam');
   try { localStorage.setItem('tema', gelap ? 'malam' : 'siang'); } catch {}
@@ -59,46 +76,20 @@ bahasa.onclick = () => {
   gambar();
 };
 
-const bukaBalon = (buka) => { balon.hidden = !buka; sosok.setAttribute('aria-expanded', buka); };
-sosok.onclick = () => bukaBalon(balon.hidden);
-$('tutup').onclick = () => { bukaBalon(false); sosok.focus(); };
-addEventListener('keydown', (e) => { if (e.key === 'Escape') bukaBalon(false); });
-$('lanjut').onclick = () => {
-  di = urutan[(urutan.indexOf(di) + 1) % urutan.length];
-  $(di).scrollIntoView();
-  gambar();
-};
-// Notifikasi pencapaian: sekali per bagian tiap kunjungan
-const PENCAPAIAN = {
-  tentang: ['Kenalan dulu', 'Nice to meet you'],
-  keahlian: ['Inventaris dibuka', 'Inventory opened'],
-  proyek: ['Proyek ditemukan', 'Projects found'],
-  sertifikat: ['Sertifikat dikumpulkan', 'Certificates collected'],
-  kontak: ['Sampai di dasar', 'Reached bedrock'],
-};
-const diraih = new Set();
-let pewaktu;
-function raih(bagian) {
-  if (!PENCAPAIAN[bagian] || diraih.has(bagian)) return;
-  diraih.add(bagian);
-  const kotak = $('capai');
-  kotak.innerHTML = `<small>${en ? 'Achievement' : 'Pencapaian'} ${diraih.size}/5</small>${PENCAPAIAN[bagian][en ? 1 : 0]}`;
-  kotak.classList.add('muncul-capai');
-  clearTimeout(pewaktu);
-  pewaktu = setTimeout(() => kotak.classList.remove('muncul-capai'), 3000);
-}
-
-// Ucapan mengikuti bagian yang ada di tengah layar
+// Menu aktif dan ucapan mengikuti bagian di tengah layar
 const pelacak = new IntersectionObserver((list) => {
-  for (const x of list) if (x.isIntersecting) { di = x.target.id; gambar(); raih(di); }
+  for (const x of list) if (x.isIntersecting) {
+    di = x.target.id;
+    gambar();
+    for (const a of menu.querySelectorAll('a')) {
+      if (a.hash === `#${di}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  }
 }, { rootMargin: '-50% 0px -50% 0px' });
 urutan.forEach((id) => pelacak.observe($(id)));
 
 gambar();
-bukaBalon(true);
-// Layar kecil: balon menutup sendiri begitu mulai menggulir supaya tidak menghalangi isi
-if (!matchMedia('(min-width: 1200px)').matches) for (const jenis of ['touchmove', 'wheel']) addEventListener(jenis, () => bukaBalon(false), { once: true, passive: true });
-
 // Salin email
 $('salin').onclick = async () => {
   let ok = true;
@@ -107,20 +98,6 @@ $('salin').onclick = async () => {
     ? (en ? 'Email copied.' : 'Email tersalin.')
     : (en ? 'Copy failed. Select the address above.' : 'Gagal menyalin. Blok alamat di atas lalu salin.');
 };
-
-// Miring 3D mengikuti kursor (hanya perangkat dengan mouse)
-if (matchMedia('(hover: hover)').matches) for (const el of document.querySelectorAll('.tilt')) {
-  el.onpointermove = (e) => {
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 12}deg`);
-    el.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 12}deg`);
-  };
-  el.onpointerleave = () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); };
-}
-
-// Bukit di hero bergeser mengikuti kursor
-const hero = document.querySelector('.hero');
-if (matchMedia('(hover: hover)').matches) hero.onpointermove = (e) => hero.style.setProperty('--px', e.clientX / innerWidth - 0.5);
 
 // Saring proyek
 const tombolSaring = document.querySelectorAll('[data-saring]');
@@ -132,31 +109,48 @@ for (const b of tombolSaring) b.onclick = () => {
 // Detail proyek
 for (const b of document.querySelectorAll('[data-detail]')) b.onclick = () => $(b.dataset.detail).showModal();
 
-// Muncul saat digulir
-const pengamat = new IntersectionObserver((list) => {
-  for (const x of list) if (x.isIntersecting) { x.target.classList.add('tampak'); pengamat.unobserve(x.target); }
-});
-document.querySelectorAll('.muncul').forEach((el) => pengamat.observe(el));
-
-// Tekstur piksel 32x32 buatan sendiri: tiap 8x8 satu balok kecil, terang di atas-kiri dan gelap di bawah-kanan
-function tile(warna) {
-  const c = document.createElement('canvas'); c.width = c.height = 64;
-  const g = c.getContext('2d');
-  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
-    const n = (x * 73 + y * 151 + x * y * 37) % 11;
-    g.fillStyle = warna(y >> 1, n);
-    g.fillRect(x * 2, y * 2, 2, 2);
-    const tepi = x % 16 === 0 || y % 16 === 0 ? 'rgba(255,255,255,.14)' : x % 16 === 15 || y % 16 === 15 ? 'rgba(0,0,0,.28)' : '';
-    if (tepi) { g.fillStyle = tepi; g.fillRect(x * 2, y * 2, 2, 2); }
-  }
-  return `url(${c.toDataURL()})`;
+// Miring 3D mengikuti kursor atau sentuhan
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (const el of document.querySelectorAll('.panggung img')) {
+  const miring = (e) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 12}deg`);
+    el.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 12}deg`);
+  };
+  const tegak = () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); };
+  el.onpointerdown = el.onpointermove = miring;
+  el.onpointerleave = el.onpointercancel = tegak;
 }
-const hijau = ['#4d7a2a', '#5c9132', '#3f6622'], cokelat = ['#5a3d29', '#6b4a32', '#4a3222'], abu = ['#6a6a6a', '#777777', '#5c5c5c'];
-const tekstur = {
-  tanah: (y, n) => cokelat[n % 3],
-  batu: (y, n) => abu[n % 3],
-  daun: (y, n) => hijau[n % 3],
-  samping: (y, n) => (y < 3 + (n % 3) ? hijau : cokelat)[n % 3],
-  rumput: (y, n) => (y < 4 + (n % 4) ? hijau : cokelat)[n % 3],
-};
-for (const [nama, warna] of Object.entries(tekstur)) html.style.setProperty(`--${nama}`, tile(warna));
+
+// Topologi 3D: empat region dan data center dari proyek Global Network Infrastructure (susunan garis hanya skema).
+// Berputar hanya saat kursor, sentuhan, atau guliran bergerak.
+const topo = $('topo'), pena = topo.getContext('2d'), hero = topo.parentElement;
+const simpul = [['Indonesia', -1, .35, .2], ['Singapore', -.35, -.45, -.7], ['Malaysia', .55, -.35, .6], ['Hong Kong', 1, .3, -.3], ['DC Polinela', 0, .55, .1]];
+for (const [, x, y, z] of simpul.slice()) for (const [dx, dz] of [[-.22, .2], [.24, .12], [.02, -.26]]) simpul.push(['', x + dx, y + .28, z + dz]);
+const garis = [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [1, 4], ...simpul.slice(5).map((_, i) => [Math.floor(i / 3), i + 5])];
+let geserX = 0, geserY = 0;
+function gambarTopo() {
+  const w = topo.clientWidth, h = topo.clientHeight, skala = devicePixelRatio || 1;
+  topo.width = w * skala; topo.height = h * skala; pena.scale(skala, skala);
+  const a = .5 + geserX * 1.6 + scrollY / 400, b = .25 + geserY * .6, r = Math.min(w * .34, h * .48);
+  const titik = simpul.map(([nama, x, y, z]) => {
+    const x1 = x * Math.cos(a) - z * Math.sin(a), z1 = x * Math.sin(a) + z * Math.cos(a);
+    const y1 = y * Math.cos(b) - z1 * Math.sin(b), z2 = y * Math.sin(b) + z1 * Math.cos(b);
+    const f = 3 / (3 + z2);
+    return [nama, w / 2 + x1 * r * f, h / 2 + y1 * r * f, f];
+  });
+  pena.strokeStyle = pena.fillStyle = getComputedStyle(html).getPropertyValue('--aksen').trim();
+  for (const [i, j] of garis) { pena.beginPath(); pena.moveTo(titik[i][1], titik[i][2]); pena.lineTo(titik[j][1], titik[j][2]); pena.stroke(); }
+  for (const [nama, x, y, f] of titik) {
+    pena.beginPath(); pena.arc(x, y, (nama ? 7 : 3.5) * f, 0, 7); pena.fill();
+  }
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  hero.addEventListener('pointermove', (e) => {
+    const k = hero.getBoundingClientRect();
+    geserX = (e.clientX - k.left) / k.width - .5; geserY = (e.clientY - k.top) / k.height - .5;
+    gambarTopo();
+  });
+  addEventListener('scroll', () => { if (scrollY < hero.offsetHeight + 100) gambarTopo(); }, { passive: true });
+}
+new ResizeObserver(gambarTopo).observe(topo);
+$('malam').addEventListener('click', gambarTopo);

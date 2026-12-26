@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&family=Archivo:wght@700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -26,16 +26,13 @@
     <a href="#sertifikat" data-en="Certificates">Sertifikat</a>
     <a href="#kontak" data-en="Contact">Kontak</a>
   </nav>
-  <button class="btn kecil" type="button" id="malam">Malam</button>
+  <button class="btn kecil" type="button" id="malam">Gelap</button>
   <button class="btn kecil" type="button" id="bahasa" lang="en" aria-label="Switch to English">EN</button>
 </header>
 
 <main>
   <section class="hero" id="beranda">
-    <div class="awan" style="top:12%" aria-hidden="true"></div>
-    <div class="awan" style="top:58%;animation-delay:-35s" aria-hidden="true"></div>
-    <div class="bukit jauh" aria-hidden="true"></div>
-    <div class="bukit dekat" aria-hidden="true"></div>
+    <canvas class="topo" id="topo" aria-hidden="true"></canvas>
     <div class="hero-teks">
       <h1>Arya Sheva Putra Wijaya</h1>
       <p class="peran">Web Developer, Networking &amp; Cloud</p>
@@ -48,45 +45,41 @@
       </div>
     </div>
     <div class="panggung">
-      <div class="bingkai tilt">
-        <img src="assets/img/foto.jpg" width="585" height="1040" fetchpriority="high" alt="Arya Sheva berdiri di depan Gunung Batok">
-      </div>
-      <svg class="alat a1" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="12" height="10" fill="#1d1d1d"/><rect x="3" y="1" width="10" height="8" fill="#24324a"/><rect x="4" y="2" width="4" height="1" fill="#7dff7a"/><rect x="5" y="4" width="6" height="1" fill="#8fc6ff"/><rect x="5" y="6" width="3" height="1" fill="#f2c230"/><rect x="0" y="10" width="16" height="2" fill="#c9c9c9"/><rect x="6" y="10" width="4" height="1" fill="#8a8a8a"/><rect x="0" y="12" width="16" height="1" fill="#1d1d1d"/></svg>
-      <svg class="alat a2" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="8" fill="#1d1d1d"/><rect x="12" y="0" width="1" height="8" fill="#1d1d1d"/><rect x="1" y="7" width="14" height="6" fill="#1d1d1d"/><rect x="2" y="8" width="12" height="4" fill="#3a6ea5"/><rect x="3" y="10" width="2" height="1" fill="#7dff7a"/><rect x="6" y="10" width="2" height="1" fill="#7dff7a"/><rect x="9" y="10" width="2" height="1" fill="#f2c230"/><rect x="6" y="3" width="4" height="1" fill="#1d1d1d"/><rect x="5" y="4" width="1" height="1" fill="#1d1d1d"/><rect x="10" y="4" width="1" height="1" fill="#1d1d1d"/><rect x="7" y="5" width="2" height="1" fill="#1d1d1d"/></svg>
+      <img src="assets/img/foto.jpg" width="585" height="1040" fetchpriority="high" alt="Arya Sheva berdiri di depan Gunung Batok">
     </div>
   </section>
 
-  <section class="lapis tanah" id="tentang" aria-labelledby="t-tentang">
-    <div class="wadah muncul">
+  <section class="lapis" id="tentang" aria-labelledby="t-tentang">
+    <div class="wadah">
       <h2 id="t-tentang" data-en="About">Tentang</h2>
       <dl class="tiga">
-        <div class="panel tilt"><dt data-en="Education">Pendidikan</dt><dd data-en="Politeknik Negeri Lampung, D4 Internet Engineering Technology (2024)">Politeknik Negeri Lampung, D4 Teknologi Rekayasa Internet (2024)</dd></div>
-        <div class="panel tilt"><dt data-en="Focus">Bidang</dt><dd>Web Developer, Networking &amp; Cloud, Cyber Security</dd></div>
-        <div class="panel tilt"><dt data-en="Location">Domisili</dt><dd>Metro, Lampung</dd></div>
+        <div class="panel"><dt data-en="Education">Pendidikan</dt><dd data-en="Politeknik Negeri Lampung, D4 Internet Engineering Technology (2024)">Politeknik Negeri Lampung, D4 Teknologi Rekayasa Internet (2024)</dd></div>
+        <div class="panel"><dt data-en="Focus">Bidang</dt><dd>Web Developer, Networking &amp; Cloud, Cyber Security</dd></div>
+        <div class="panel"><dt data-en="Location">Domisili</dt><dd>Metro, Lampung</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="lapis tanah dalam" id="keahlian" aria-labelledby="t-keahlian">
-    <div class="wadah muncul">
+  <section class="lapis" id="keahlian" aria-labelledby="t-keahlian">
+    <div class="wadah">
       <h2 id="t-keahlian" data-en="Skills">Keahlian</h2>
       <div class="dua">
-        <div class="peti panel tilt">
+        <div class="peti panel">
           <h3>Web &amp; Mobile</h3>
           <p data-en="Web dashboards and phone app screens.">Tampilan dashboard web dan aplikasi HP.</p>
           <ul><li>HTML &amp; CSS</li><li>JavaScript</li><li>Flutter &amp; Dart</li><li>Git &amp; GitHub</li><li>Three.js</li></ul>
         </div>
-        <div class="peti panel tilt">
+        <div class="peti panel">
           <h3>Backend &amp; Data</h3>
           <p data-en="APIs, databases, and server-side logic.">API, basis data, dan logika di sisi server.</p>
           <ul><li>Python</li><li>Django</li><li>FastAPI</li><li>PostgreSQL</li><li>REST API</li><li>JWT</li></ul>
         </div>
-        <div class="peti panel tilt">
+        <div class="peti panel">
           <h3 data-en="Cloud &amp; Networking">Cloud &amp; Jaringan</h3>
           <p data-en="Cloud services, virtualization, and network configuration.">Layanan cloud, virtualisasi, dan konfigurasi jaringan.</p>
           <ul><li>AWS</li><li>Red Hat OpenStack</li><li>Linux &amp; VMware</li><li>MikroTik</li><li>Cyber Security</li><li>OSPF</li><li>BGP</li><li>Cisco Packet Tracer</li></ul>
         </div>
-        <div class="peti panel tilt">
+        <div class="peti panel">
           <h3>IoT &amp; Edge</h3>
           <p data-en="Sensors, microcontrollers, and sending data from the field.">Sensor, mikrokontroler, dan pengiriman data dari lapangan.</p>
           <ul><li>ESP32 &amp; Arduino</li><li>MQTT</li><li>Node-RED</li><li>n8n</li><li>Docker</li></ul>
@@ -95,8 +88,8 @@
     </div>
   </section>
 
-  <section class="lapis baja" id="proyek" aria-labelledby="t-proyek">
-    <div class="wadah muncul">
+  <section class="lapis" id="proyek" aria-labelledby="t-proyek">
+    <div class="wadah">
       <h2 id="t-proyek" data-en="Projects and activities">Proyek dan kegiatan</h2>
       <div class="aksi saring" role="group" aria-label="Saring proyek">
         <button class="btn kecil" type="button" data-saring="" aria-pressed="true" data-en="All">Semua</button>
@@ -105,39 +98,39 @@
         <button class="btn kecil" type="button" data-saring="kegiatan" aria-pressed="false" data-en="Activities">Kegiatan</button>
       </div>
       <div class="dua">
-        <article class="panel tilt" data-jenis="web">
+        <article class="panel sorot" data-jenis="web">
           <img src="assets/img/smart-tps.png" width="1280" height="800" loading="lazy" alt="Halaman masuk web SMART-TPS dengan peta 3D empat node">
           <h3>SMART-TPS</h3>
           <p data-en="Odor level monitoring and early warning system for a waste disposal site. Four gas sensor nodes send data over MQTT, the server groups odor levels with K-Means, and results appear on a web dashboard and mobile app.">Sistem monitoring dan peringatan dini tingkat bau di tempat pembuangan sampah. Empat node sensor gas mengirim data lewat MQTT, server mengelompokkan tingkat bau dengan K-Means, hasilnya tampil di dashboard web dan aplikasi mobile.</p>
           <p><span class="label" data-en="My role">Peran saya</span> <span data-en="Web &amp; mobile frontend, in a team of five">Frontend Web &amp; Mobile, dalam tim lima orang</span></p>
           <button class="btn" type="button" data-detail="d-tps" aria-haspopup="dialog" data-en="Project details">Detail proyek</button>
         </article>
-        <article class="panel tilt" data-jenis="web">
-          <img src="assets/img/hoaxscan.png" width="1280" height="800" loading="lazy" alt="Beranda web HoaxScan dengan contoh hasil pemeriksaan">
-          <h3>HoaxScanner</h3>
-          <p data-en="An AI-based app that checks Indonesian-language hoaxes from text, news links, images, or video.">Aplikasi berbasis AI untuk memeriksa hoaks berbahasa Indonesia dari teks, tautan berita, gambar, atau video.</p>
-          <p><span class="label" data-en="Type">Jenis</span> <span data-en="Group project">Proyek kelompok</span></p>
-          <button class="btn" type="button" data-detail="d-hoax" aria-haspopup="dialog" data-en="Project details">Detail proyek</button>
-        </article>
-        <article class="panel tilt" data-jenis="jaringan">
+        <article class="panel sorot" data-jenis="jaringan">
           <img src="assets/img/jarkom.jpg" width="1600" height="802" loading="lazy" alt="Topologi jaringan empat region di Cisco Packet Tracer">
           <h3>Global Network Infrastructure</h3>
           <p data-en="A multi-region network design and configuration in Cisco Packet Tracer, with the process recorded in an eight-part video series.">Perancangan dan konfigurasi jaringan antar region di Cisco Packet Tracer, prosesnya direkam dalam delapan bagian video.</p>
           <button class="btn" type="button" data-detail="d-jarkom" aria-haspopup="dialog" data-en="Project details">Detail proyek</button>
         </article>
-        <article class="panel tilt" data-jenis="web">
+        <article class="panel" data-jenis="web">
+          <img src="assets/img/hoaxscan.png" width="1280" height="800" loading="lazy" alt="Beranda web HoaxScan dengan contoh hasil pemeriksaan">
+          <h3>HoaxScanner</h3>
+          <p data-en="An AI-based app that checks Indonesian-language hoaxes from text, news links, images, or video.">Aplikasi berbasis AI untuk memeriksa hoaks berbahasa Indonesia dari teks, tautan berita, gambar, atau video.</p>
+          <p><span class="label" data-en="My role">Peran saya</span> <span data-en="Frontend, in a group project">Frontend, dalam proyek kelompok</span></p>
+          <button class="btn" type="button" data-detail="d-hoax" aria-haspopup="dialog" data-en="Project details">Detail proyek</button>
+        </article>
+        <article class="panel" data-jenis="web">
           <img src="assets/img/smartcity.png" width="1280" height="800" loading="lazy" alt="Dashboard warga Smart City dengan daftar laporan dan ringkasan status (data contoh)">
           <h3>Smart City Issue Reporting</h3>
           <p data-en="A web app where residents report city issues and follow each report from submitted to resolved.">Aplikasi web untuk warga melaporkan masalah kota dan memantau status laporannya sampai selesai.</p>
           <button class="btn" type="button" data-detail="d-city" aria-haspopup="dialog" data-en="Project details">Detail proyek</button>
         </article>
-        <article class="panel tilt" data-jenis="jaringan">
+        <article class="panel" data-jenis="jaringan">
           <img src="assets/img/lab-cisco.jpg" width="382" height="168" loading="lazy" alt="Kabel dan perangkat di rak lab jaringan">
           <h3 data-en="Cisco Configuration Lab">Lab Konfigurasi Cisco</h3>
           <p data-en="Hands-on Inter-VLAN Routing, Trunking, and DHCP on Cisco hardware.">Praktik Inter-VLAN Routing, Trunking, dan DHCP pada perangkat Cisco.</p>
           <button class="btn" type="button" data-detail="d-lab" aria-haspopup="dialog" data-en="Project details">Detail proyek</button>
         </article>
-        <article class="panel tilt" data-jenis="kegiatan">
+        <article class="panel" data-jenis="kegiatan">
           <img src="assets/img/cyber-hygiene.jpg" width="1280" height="760" loading="lazy" alt="Foto bersama mahasiswa dan siswa di halaman sekolah">
           <h3 data-en="Cyber Hygiene Outreach">Sosialisasi Cyber Hygiene</h3>
           <p data-en="With a team, introduced cyber hygiene and data privacy to students of SMA Negeri 1 Kedondong.">Bersama tim, mengenalkan kebersihan siber dan privasi data kepada siswa SMA Negeri 1 Kedondong.</p>
@@ -147,10 +140,10 @@
     </div>
   </section>
 
-  <section class="lapis baja dalam" id="sertifikat" aria-labelledby="t-sertifikat">
-    <div class="wadah muncul">
+  <section class="lapis" id="sertifikat" aria-labelledby="t-sertifikat">
+    <div class="wadah">
       <h2 id="t-sertifikat" data-en="Certificates">Sertifikat</h2>
-      <ul class="daftar">
+      <ul class="daftar" id="daftar">
         <li class="panel baris"><span>MikroTik Certified Network Associate (MTCNA)<small>MikroTik</small></span><a class="btn kecil" href="https://mikrotik.com/training/certificates/c729880cc0021ed17443" target="_blank" rel="noopener" data-en="View credential">Lihat sertifikat</a></li>
         <li class="panel baris"><span>CCNA: Introduction to Networks<small>Cisco Networking Academy, 2025</small></span><a class="btn kecil" href="assets/sertifikat/ccna-introduction-to-networks.pdf" target="_blank" rel="noopener" data-en="View certificate">Lihat sertifikat</a></li>
         <li class="panel baris"><span>AWS Academy Graduate - Cloud Foundations - Training Badge<small>Amazon Web Services</small></span><a class="btn kecil" href="https://www.credly.com/badges/ee069cf7-58e1-4a24-b355-e79770a41b41" target="_blank" rel="noopener" data-en="View credential">Lihat sertifikat</a></li>
@@ -163,12 +156,13 @@
         <li class="panel baris"><span>Belajar Dasar AI<small>Dicoding</small></span><a class="btn kecil" href="https://www.dicoding.com/certificates/JMZVV34VRZN9" target="_blank" rel="noopener" data-en="View credential">Lihat sertifikat</a></li>
         <li class="panel baris"><span>Digital Marketing Fundamentals<small>Skillpedia</small></span><a class="btn kecil" href="https://skillpedia.id/certificates/54dfd5ff563f781a3657a53110fd28f1/" target="_blank" rel="noopener" data-en="View credential">Lihat sertifikat</a></li>
       </ul>
+      <button class="btn" type="button" id="semua" aria-controls="daftar"></button>
     </div>
   </section>
 </main>
 
-<footer class="lapis dasar" id="kontak">
-  <div class="wadah muncul kontak">
+<footer class="lapis" id="kontak">
+  <div class="wadah kontak">
     <div>
       <h2 data-en="Contact me">Hubungi saya</h2>
       <p data-en="Want to talk about networking, cloud, a group project, or an internship? Send me a message.">Mau ngobrol soal jaringan, cloud, proyek bareng, atau kesempatan magang? Kirim pesan ke saya.</p>
@@ -191,6 +185,35 @@
   </div>
 </footer>
 
+<aside class="pandu" aria-label="Pemandu">
+  <div class="balon" id="balon" hidden>
+    <p id="ucapan" aria-live="polite"></p>
+    <div class="aksi">
+      <button class="btn kecil" type="button" id="lanjut"></button>
+      <button class="btn kecil" type="button" id="tutup"></button>
+    </div>
+  </div>
+  <button class="sosok" type="button" id="sosok" aria-label="Park Su Jin" aria-expanded="false" aria-controls="balon">
+    <svg viewBox="0 0 64 96" width="64" height="96" aria-hidden="true">
+      <path fill="#3b2430" d="M32 4C16 4 10 17 11 32c1 12-3 17-4 24 6 4 14 2 16-3h18c2 5 10 7 16 3-1-7-5-12-4-24C54 17 48 4 32 4Z"/>
+      <path fill="#f6cfae" d="M28 40h8v10h-8z"/>
+      <ellipse cx="32" cy="28" rx="15" ry="16" fill="#f6cfae"/>
+      <path fill="#3b2430" d="M17 28C16 14 23 9 32 9s16 5 15 19c-6-1-11-5-13-10-3 5-10 9-17 10Z"/>
+      <ellipse cx="26" cy="30" rx="2" ry="2.8" fill="#2a1a22"/><ellipse cx="38" cy="30" rx="2" ry="2.8" fill="#2a1a22"/>
+      <circle cx="26.7" cy="29" r=".8" fill="#fff"/><circle cx="38.7" cy="29" r=".8" fill="#fff"/>
+      <circle cx="22" cy="35" r="2.6" fill="#f08cb0" opacity=".6"/><circle cx="42" cy="35" r="2.6" fill="#f08cb0" opacity=".6"/>
+      <path d="M28 37q4 3.5 8 0" fill="none" stroke="#c93a66" stroke-width="1.6" stroke-linecap="round"/>
+      <path fill="#ff5c8a" d="M45 13 54 7v13ZM45 13l-9-6v11Z"/><circle cx="45" cy="13" r="2.5" fill="#c93a66"/>
+      <path d="M20 53 14 68M44 53l6 15" stroke="#f6cfae" stroke-width="5" stroke-linecap="round"/>
+      <path fill="#f08cb0" d="M24 47h16c4 1 7 4 8 10l-6 2v11H22V59l-6-2c1-6 4-9 8-10Z"/>
+      <path fill="#4a5a8a" d="M22 68h20l5 14H17Z"/>
+      <path d="M27 82v9M37 82v9" stroke="#f6cfae" stroke-width="5"/>
+      <path fill="#ff5c8a" d="M30 90v5H20c0-4 4-5 10-5ZM34 90v5h10c0-4-4-5-10-5Z"/>
+    </svg>
+    <span>Su Jin</span>
+  </button>
+</aside>
+
 <dialog id="d-tps" aria-labelledby="j-tps">
   <div class="panel">
     <h3 id="j-tps" tabindex="-1" autofocus>SMART-TPS</h3>
@@ -201,6 +224,13 @@
     <p data-en="Odor differs from spot to spot around the site, so one sensor node is not enough. The system places four nodes and rates each spot separately.">Tingkat bau berbeda di tiap titik sekitar TPS, sehingga satu node sensor tidak cukup. Sistem ini memasang empat node dan menilai tiap titik secara terpisah.</p>
     <h4 data-en="Results">Hasil</h4>
     <p data-en="Each node gets a low, medium, or high odor level shown on the web dashboard and mobile app, with notifications through n8n.">Tiap node diberi tingkat bau rendah, sedang, atau tinggi yang tampil di dashboard web dan aplikasi mobile, dengan notifikasi lewat n8n.</p>
+    <h4 data-en="Architecture">Arsitektur</h4>
+    <ol class="alur">
+      <li><b data-en="Sensors">Sensor</b><span data-en="4 ESP32 nodes">4 node ESP32</span></li>
+      <li><b>MQTT</b><span data-en="Message broker">Broker pesan</span></li>
+      <li><b>Server</b><span>Django + K-Means</span></li>
+      <li><b data-en="Apps">Aplikasi</b><span data-en="Web and Flutter">Web dan Flutter</span></li>
+    </ol>
     <h4 data-en="Implementation and method">Implementasi dan metodologi</h4>
     <ol>
       <li data-en="Each ESP32 node reads 9 MQ gas sensors plus temperature and humidity.">Tiap node ESP32 membaca 9 sensor gas MQ serta suhu dan kelembapan.</li>
@@ -226,7 +256,7 @@
 <dialog id="d-hoax" aria-labelledby="j-hoax">
   <div class="panel">
     <h3 id="j-hoax" tabindex="-1" autofocus>HoaxScanner</h3>
-    <p class="meta" data-en="Group project · Python / FastAPI / IndoBERT / Gemini">Proyek kelompok · Python / FastAPI / IndoBERT / Gemini</p>
+    <p class="meta" data-en="Frontend, group project · Python / FastAPI / IndoBERT / Gemini">Frontend, proyek kelompok · Python / FastAPI / IndoBERT / Gemini</p>
     <p data-en="Checks Indonesian-language hoaxes from text, news links, images, or video.">Aplikasi pemeriksa hoaks berbahasa Indonesia dari teks, tautan berita, gambar, atau video.</p>
     <img src="assets/img/hoaxscan.png" width="1280" height="800" loading="lazy" alt="Beranda web HoaxScan dengan contoh hasil pemeriksaan">
     <h4 data-en="Problem">Rumusan masalah</h4>
@@ -372,22 +402,6 @@
     <div class="aksi"><form method="dialog"><button class="btn" data-en="Close">Tutup</button></form></div>
   </div>
 </dialog>
-
-<div class="capai" id="capai" role="status"></div>
-
-<aside class="pandu" aria-label="Pemandu">
-  <div class="balon" id="balon" hidden>
-    <p id="ucapan" aria-live="polite"></p>
-    <div class="aksi">
-      <button class="btn kecil" type="button" id="lanjut"></button>
-      <button class="btn kecil" type="button" id="tutup"></button>
-    </div>
-  </div>
-  <button class="sosok" type="button" id="sosok" aria-label="Park Su Jin" aria-expanded="false" aria-controls="balon">
-    <svg viewBox="0 0 16 24" width="64" height="96" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="8" height="1" fill="#3b2430"/><rect x="3" y="2" width="10" height="2" fill="#3b2430"/><rect x="2" y="4" width="12" height="3" fill="#3b2430"/><rect x="2" y="7" width="2" height="9" fill="#3b2430"/><rect x="12" y="7" width="2" height="9" fill="#3b2430"/><rect x="1" y="10" width="2" height="7" fill="#3b2430"/><rect x="13" y="10" width="2" height="7" fill="#3b2430"/><rect x="4" y="5" width="8" height="7" fill="#f6cfae"/><rect x="4" y="4" width="5" height="2" fill="#3b2430"/><rect x="11" y="5" width="1" height="2" fill="#3b2430"/><rect x="5" y="7" width="2" height="2" fill="#2a1a22"/><rect x="9" y="7" width="2" height="2" fill="#2a1a22"/><rect x="5" y="7" width="1" height="1" fill="#ffffff"/><rect x="9" y="7" width="1" height="1" fill="#ffffff"/><rect x="4" y="9" width="2" height="1" fill="#f08cb0"/><rect x="10" y="9" width="2" height="1" fill="#f08cb0"/><rect x="7" y="10" width="2" height="1" fill="#ff5c8a"/><rect x="10" y="1" width="2" height="3" fill="#ff5c8a"/><rect x="13" y="1" width="2" height="3" fill="#ff5c8a"/><rect x="12" y="2" width="1" height="1" fill="#c93a66"/><rect x="7" y="12" width="2" height="1" fill="#f6cfae"/><rect x="4" y="13" width="8" height="4" fill="#f08cb0"/><rect x="7" y="13" width="2" height="4" fill="#fff4f6"/><rect x="2" y="13" width="2" height="4" fill="#f08cb0"/><rect x="12" y="13" width="2" height="4" fill="#f08cb0"/><rect x="2" y="17" width="2" height="1" fill="#f6cfae"/><rect x="12" y="17" width="2" height="1" fill="#f6cfae"/><rect x="4" y="17" width="8" height="2" fill="#4a5a8a"/><rect x="3" y="19" width="10" height="1" fill="#4a5a8a"/><rect x="5" y="20" width="2" height="2" fill="#f6cfae"/><rect x="9" y="20" width="2" height="2" fill="#f6cfae"/><rect x="4" y="22" width="3" height="2" fill="#fff4f6"/><rect x="9" y="22" width="3" height="2" fill="#fff4f6"/><rect x="4" y="23" width="3" height="1" fill="#ff5c8a"/><rect x="9" y="23" width="3" height="1" fill="#ff5c8a"/></svg>
-    <span>Su Jin</span>
-  </button>
-</aside>
 
 <script src="assets/js/main.js"></script>
 </body>
